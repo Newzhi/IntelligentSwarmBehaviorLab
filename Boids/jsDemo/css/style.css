@@ -1,0 +1,138 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0a101a;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: #0a101a;
+  cursor: crosshair;
+}
+
+/* ============== 控制面板 ============== */
+#panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  max-height: calc(100vh - 40px);
+  background: rgba(20, 28, 40, 0.92);
+  border: 1px solid #2a3447;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-y: auto;
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#panel.collapsed {
+  transform: translateX(calc(100% + 30px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+#panel h2 {
+  font-size: 14px;
+  color: #4fc3f7;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #2a3447;
+  padding-bottom: 8px;
+}
+#panel h3 {
+  font-size: 12px;
+  color: #9bb3c7;
+  margin: 14px 0 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ctrl {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.ctrl label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: #c4d3e0;
+}
+.ctrl label span:last-child {
+  color: #4fc3f7;
+  font-weight: 600;
+  font-family: 'Consolas', monospace;
+}
+.ctrl input[type=range] {
+  width: 100%;
+  accent-color: #4fc3f7;
+  cursor: pointer;
+}
+
+/* 开关式 toggle */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c4d3e0;
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { width: 16px; height: 16px; accent-color: #4fc3f7; cursor: pointer; }
+
+/* 按钮组 */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+button {
+  flex: 1;
+  min-width: 80px;
+  padding: 8px 10px;
+  font-size: 12px;
+  background: #4fc3f7;
+  color: #0a101a;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+button:hover  { background: #6fd0fa; }
+button.danger { background: #ff5252; color: #fff; }
+button.danger:hover { background: #ff7373; }
+button.ghost  { background: transparent; color: #9bb3c7; border: 1px solid #2a3447; }
+button.ghost:hover  { background: #1a2030; }
+
+/* 折叠按钮（始终在右上） */
+#togglePanel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  width: auto;
+  flex: none;
+  background: rgba(20, 28, 40, 0.92);
+  color: #4fc3f7;
+  border: 1px solid #2a3447;
+}
+
+/* 标题 */
+#title {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  font-size: 13px;
+  color: #6b7d92;
+  pointer-events: none;
+}
+#title b { color: #4fc3f7; }

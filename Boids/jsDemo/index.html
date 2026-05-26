@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boids 算法可视化 Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <div id="title"><b>Boids 群体行为</b> · 拖动滑块/点击按钮实时调节</div>
+
+  <button id="togglePanel">✕ 收起</button>
+
+  <!-- ============== 控制面板 ============== -->
+  <div id="panel">
+
+    <h2>🐟 Boids 控制面板</h2>
+
+    <!-- ===== 群体基础 ===== -->
+    <h3>群体参数</h3>
+    <div class="ctrl">
+      <label>个体数量 N <span id="countVal"></span></label>
+      <input type="range" id="count" min="20" max="500" step="10">
+    </div>
+    <div class="ctrl">
+      <label>最大速度 v_max <span id="maxSpeedVal"></span></label>
+      <input type="range" id="maxSpeed" min="1" max="8" step="0.1">
+    </div>
+    <div class="ctrl">
+      <label>最大力 f_max <span id="maxForceVal"></span></label>
+      <input type="range" id="maxForce" min="0.01" max="0.5" step="0.01">
+    </div>
+
+    <!-- ===== 三大规则 ===== -->
+    <h3>三大规则 · 半径</h3>
+    <div class="ctrl">
+      <label>分离半径 r_s <span id="sepRadiusVal"></span></label>
+      <input type="range" id="sepRadius" min="5" max="100" step="1">
+    </div>
+    <div class="ctrl">
+      <label>对齐半径 r_a <span id="aliRadiusVal"></span></label>
+      <input type="range" id="aliRadius" min="5" max="200" step="1">
+    </div>
+    <div class="ctrl">
+      <label>聚合半径 r_c <span id="cohRadiusVal"></span></label>
+      <input type="range" id="cohRadius" min="5" max="200" step="1">
+    </div>
+
+    <h3>三大规则 · 权重</h3>
+    <div class="ctrl">
+      <label>分离权重 w_s <span id="wSepVal"></span></label>
+      <input type="range" id="wSep" min="0" max="5" step="0.1">
+    </div>
+    <div class="ctrl">
+      <label>对齐权重 w_a <span id="wAliVal"></span></label>
+      <input type="range" id="wAli" min="0" max="5" step="0.1">
+    </div>
+    <div class="ctrl">
+      <label>聚合权重 w_c <span id="wCohVal"></span></label>
+      <input type="range" id="wCoh" min="0" max="5" step="0.1">
+    </div>
+
+    <!-- ===== 扩展玩法 ===== -->
+    <h3>扩展玩法</h3>
+
+    <label class="toggle">
+      🖱️ 鼠标跟随
+      <input type="checkbox" id="mouseFollow">
+    </label>
+    <div class="ctrl">
+      <label>鼠标吸引力 <span id="wMouseVal"></span></label>
+      <input type="range" id="wMouse" min="0" max="3" step="0.1">
+    </div>
+
+    <label class="toggle">
+      🎯 向心鱼群（吸向画面中心）
+      <input type="checkbox" id="centripetal">
+    </label>
+    <div class="ctrl">
+      <label>向心强度 <span id="wCenterVal"></span></label>
+      <input type="range" id="wCenter" min="0" max="3" step="0.1">
+    </div>
+
+    <h3>🦈 捕食者</h3>
+    <div class="ctrl">
+      <label>逃离半径 <span id="fleeRadiusVal"></span></label>
+      <input type="range" id="fleeRadius" min="20" max="300" step="5">
+    </div>
+    <div class="ctrl">
+      <label>逃离强度 <span id="wFleeVal"></span></label>
+      <input type="range" id="wFlee" min="0" max="6" step="0.1">
+    </div>
+    <div class="btn-row">
+      <button id="addPredator" class="danger">+ 添加捕食者</button>
+      <button id="clearPredator" class="ghost">清空</button>
+    </div>
+
+    <!-- ===== 全局重置 ===== -->
+    <h3>全局</h3>
+    <div class="btn-row">
+      <button id="resetBtn">↺ 重置参数</button>
+    </div>
+
+  </div>
+
+  <!-- ============== 脚本（顺序很重要） ============== -->
+  <script src="js/vec.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/boid.js"></script>
+  <script src="js/predator.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
