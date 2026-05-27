@@ -17,6 +17,7 @@
     { id: 'wCoh' },
     { id: 'wMouse' },
     { id: 'wCenter' },
+    { id: 'orbitRadius' },
     { id: 'wFlee' },
     { id: 'fleeRadius' },
   ];

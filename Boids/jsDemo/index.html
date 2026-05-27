@@ -76,12 +76,16 @@
     </div>
 
     <label class="toggle">
-      🎯 向心鱼群（吸向画面中心）
+      🎯 向心鱼群（围绕画面中心绕圈）
       <input type="checkbox" id="centripetal">
     </label>
     <div class="ctrl">
       <label>向心强度 <span id="wCenterVal"></span></label>
       <input type="range" id="wCenter" min="0" max="3" step="0.1">
+    </div>
+    <div class="ctrl">
+      <label>轨道半径 <span id="orbitRadiusVal"></span></label>
+      <input type="range" id="orbitRadius" min="50" max="400" step="10">
     </div>
 
     <h3>🦈 捕食者</h3>

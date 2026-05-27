@@ -29,6 +29,7 @@ const DEFAULT_CFG = {
   // 扩展玩法权重
   wMouse:       1.0,
   wCenter:      0.6,
+  orbitRadius:  150,     // 向心绕圈的轨道半径
   wFlee:        2.5,
   fleeRadius:   100,
 };

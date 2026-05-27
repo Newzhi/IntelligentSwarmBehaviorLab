@@ -87,13 +87,44 @@ class Boid {
   }
 
   // ---------- 额外行为 ----------
-  /** 追随目标点（用于鼠标吸引、向心鱼群） */
+  /** 追随目标点（用于鼠标吸引） */
   seek(target, cfg) {
     const desired = Vec.sub(target, this.pos);
     const dMag    = desired.mag();
     if (dMag < 0.001) return new Vec();
     desired.setMag(cfg.maxSpeed);
     return desired.sub(this.vel).limit(cfg.maxForce);
+  }
+
+  /**
+   * 围绕目标点做圆周运动（向心力 = 切线力 + 径向修正力）
+   * - 切线力：垂直于半径方向，驱动绕圈
+   * - 径向修正力：当距离偏离理想轨道半径时，推回轨道
+   */
+  orbit(center, cfg) {
+    const toCenter = Vec.sub(center, this.pos);
+    const dist = toCenter.mag();
+    if (dist < 0.001) return new Vec();
+
+    // 理想轨道半径（画面短边的 1/4，确保鱼群有足够的绕行空间）
+    const orbitRadius = cfg.orbitRadius || 150;
+
+    // 1. 切线方向（垂直于半径，逆时针旋转）
+    const tangent = new Vec(-toCenter.y, toCenter.x).normalize();
+
+    // 2. 切线力：让 boid 沿切线方向以 maxSpeed 运动
+    const desiredTangent = tangent.clone().setMag(cfg.maxSpeed);
+    const tangentForce = Vec.sub(desiredTangent, this.vel).limit(cfg.maxForce);
+
+    // 3. 径向修正力：距离远于轨道半径时拉回，近于时推出
+    const radialError = dist - orbitRadius;
+    const radialDir = toCenter.clone().normalize();
+    // 修正强度与偏差成正比，限制在 maxForce 范围内
+    const radialStrength = Math.min(Math.abs(radialError) / orbitRadius, 1.0) * cfg.maxForce;
+    const radialForce = radialDir.mul(radialError > 0 ? radialStrength : -radialStrength);
+
+    // 合成：切线力为主（权重 1.0），径向修正为辅（权重 0.5）
+    return tangentForce.mul(1.0).add(radialForce.mul(0.5));
   }
 
   /** 逃离威胁点（仅在距离 < radius 时生效）。返回的力会被加大权重，更"惊慌" */
@@ -124,9 +155,9 @@ class Boid {
     if (cfg.mouseFollow && ctx.mouse) {
       this.acc.add(this.seek(ctx.mouse, cfg).mul(cfg.wMouse));
     }
-    // 向心鱼群（始终被画面中心吸引）
+    // 向心鱼群（围绕画面中心做圆周运动）
     if (cfg.centripetal && ctx.center) {
-      this.acc.add(this.seek(ctx.center, cfg).mul(cfg.wCenter));
+      this.acc.add(this.orbit(ctx.center, cfg).mul(cfg.wCenter));
     }
     // 躲避捕食者
     if (ctx.predators && ctx.predators.length > 0) {
